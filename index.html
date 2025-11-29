@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المتحف المصري الكبير - كنوز الفراعنة</title>
+    <link rel="icon" href="Screenshot 2025-10-19 144513.png" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0c2461, #1e3799, #4a69bd);
+            color: white;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 3px solid #f1c40f;
+        }
+
+        .museum-image {
+            width: 100%;
+            height: 500px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 5px solid #f1c40f;
+            position: relative;
+            overflow: hidden;
+            background: #2c3e50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .museum-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .museum-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-placeholder {
+            font-size: 2em;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .wonders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .wonder-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #f1c40f;
+            transition: transform 0.3s ease;
+        }
+
+        .wonder-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .wonder-card h3 {
+            color: #f1c40f;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            border-bottom: 2px solid #f1c40f;
+            padding-bottom: 10px;
+        }
+
+        .artifact-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .artifact-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .artifact-list li:last-child {
+            border-bottom: none;
+        }
+
+        .gold-text {
+            color: #f1c40f;
+            font-weight: bold;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin: 50px 0 30px 0;
+            color: #f1c40f;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .stats-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            border: 2px solid #f1c40f;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            color: #f1c40f;
+            font-weight: bold;
+            display: block;
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .tech-section {
+            background: linear-gradient(135deg, #16a085, #1abc9c);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .interactive-element {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border-right: 5px solid #f1c40f;
+        }
+
+        .image-caption {
+            text-align: center;
+            margin-top: 10px;
+            font-style: italic;
+            color: #f1c40f;
+            font-size: 1.1em;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f1c40f;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>المتحف المصري الكبير</h1>
+            <p>أعجوبة القرن الواحد والعشرين ودرة المتاحف العالمية</p>
+        </div>
+
+        <!-- صورة المتحف المصري الكبير -->
+        <div class="museum-image floating">
+            <img src="1.png" 
+                 alt="المتحف المصري الكبير"
+                 id="museumPhoto"
+                 onload="hideLoading()"
+                 onerror="showPlaceholder()">
+            <div id="loading" class="image-placeholder">
+                <div class="loading"></div>
+                جاري تحميل صورة المتحف...
+            </div>
+            <div id="placeholder" class="image-placeholder" style="display: none;">
+                🏛️ المتحف المصري الكبير<br>
+                <span style="font-size: 0.6em;">أعظم متحف للآثار في العالم</span>
+            </div>
+        </div>
+        <div class="image-caption">
+            المتحف المصري الكبير - تحفة معمارية تجمع بين عراقة التاريخ وتقنيات العصر
+        </div>
+
+        <h2 class="section-title">🏺 كنوز المتحف المصري الكبير</h2>
+
+        <div class="wonders-grid">
+            <!-- قاعة توت عنخ آمون -->
+            <div class="wonder-card">
+                <h3>👑 قاعة توت عنخ آمون</h3>
+                <p class="gold-text">أعظم اكتشاف أثري في التاريخ</p>
+                <ul class="artifact-list">
+                    <li>🎭 القناع الذهبي - 11 كجم ذهب خالص</li>
+                    <li>🪑 العرش الذهبي المرصع بالأحجار الكريمة</li>
+                    <li>⚰️ 3 توابيت ذهبية داخل بعضها</li>
+                    <li>🗡️ الخنجر الحديدي من النيازك</li>
+                    <li>👑 تاج الريش والنار الذهبي</li>
+                    <li>🛶 مراكب جنائزية خشبية مذهبة</li>
+                    <li>💎 143 قطعة من المجوهرات الملكية</li>
+                </ul>
+            </div>
+
+            <!-- الدرج العظيم -->
+            <div class="wonder-card">
+                <h3>🏛️ الدرج العظيم</h3>
+                <p class="gold-text">أعظم سلم متحفي في العالم</p>
+                <ul class="artifact-list">
+                    <li>🗿 87 تمثال ضخم على جانبي الدرج</li>
+                    <li>👑 تماثيل لرمسيس الثاني بالحجم الطبيعي</li>
+                    <li>🏺 منحوتات للملوك والملكات</li>
+                    <li>🌅 إطلالة بانورامية على الأهرامات</li>
+                    <li>💫 تصميم معماري فريد يجمع الماضي بالمستقبل</li>
+                </ul>
+            </div>
+
+            <!-- قاعة المومياوات -->
+            <div class="wonder-card">
+                <h3>💀 قاعة المومياوات الملكية</h3>
+                <p class="gold-text">ملوك وملكات مصر العظام</p>
+                <ul class="artifact-list">
+                    <li>👑 مومياء رمسيس الثاني - أعظم فراعنة مصر</li>
+                    <li>👸 مومياء حتشبسوت - الملكة الفرعون</li>
+                    <li>⚜️ مومياء ستي الأول - أبو رمسيس الثاني</li>
+                    <li>🐍 مومياء كليوباترا (الأخرى)</li>
+                    <li>🔱 27 مومياء ملكية محنطة</li>
+                    <li>💊 أدوات التحنيط والمواد المستخدمة</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="wonders-grid">
+            <!-- المجوهرات الملكية -->
+            <div class="wonder-card">
+                <h3>💎 المجوهرات الملكية</h3>
+                <p class="gold-text">روعة الصنعة الفرعونية</p>
+                <ul class="artifact-list">
+                    <li>📿 قلادة الملكة أحمس - أقدم الخواتم</li>
+                    <li>👑 تاج الأميرة سات حتحور - ذهب خالص</li>
+                    <li>💍 خواتم الأصابع الذهبية للملوك</li>
+                    <li>📯 أساور الملكة عنخ إس إن بيبي</li>
+                    <li>🔔 أقراط ذهبية مرصعة بالأحجار</li>
+                    <li>🧿 تمائم الحماية والتعاويذ</li>
+                </ul>
+            </div>
+
+            <!-- البرديات والنصوص -->
+            <div class="wonder-card">
+                <h3>📜 البرديات والنصوص المقدسة</h3>
+                <p class="gold-text">أسرار الحضارة المصرية</p>
+                <ul class="artifact-list">
+                    <li>📖 برديات كتاب الموتى - تعاويذ الدفن</li>
+                    <li>🗺️ بردية تورين - أقدم خريطة جيولوجية</li>
+                    <li>📚 نصوص الأهرام وأسرار البناء</li>
+                    <li>🔢 برديات الرياضيات والهندسة</li>
+                    <li>⚕️ برديات الطب والجراحة</li>
+                    <li>🌌 نصوص فلكية وتوقيت الفيضان</li>
+                </ul>
+            </div>
+
+            <!-- الحياة اليومية -->
+            <div class="wonder-card">
+                <h3>🏺 الحياة اليومية للفراعنة</h3>
+                <p class="gold-text">حياة المصريين القدماء</p>
+                <ul class="artifact-list">
+                    <li>🍞 أدوات المطبخ والطعام</li>
+                    <li>👗 الملابس والأزياء الفرعونية</li>
+                    <li>💄 أدوات التجميل والعناية</li>
+                    <li>🎮 ألعاب وأدوات ترفيهية</li>
+                    <li>✍️ أدوات الكتابة والقرطاسية</li>
+                    <li>🔧 أدوات الزراعة والصناعة</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <h2 class="section-title">📊 أرقام مذهلة</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">٥٠٬٠٠٠+</span>
+                    <p>قطعة أثرية معروضة</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">٤٨٠٬٠٠٠</span>
+                    <p>متر مربع مساحة المتحف</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">٥٬٠٠٠</span>
+                    <p>قطعة من توت عنخ آمون فقط</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">٢٠</span>
+                    <p>عام من التخطيط والبناء</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-section">
+            <h2 class="section-title">🤖 تقنيات العرض الحديثة</h2>
+            
+            <div class="interactive-element">
+                <h3>🖥️ شاشات اللمس التفاعلية</h3>
+                <p>شاشات عملاقة تتيح للزوار استكشاف التفاصيل الدقيقة للقطع الأثرية بتقنية اللمس المتطور</p>
+            </div>
+
+            <div class="interactive-element">
+                <h3>🎧 الجولات الإرشادية الذكية</h3>
+                <p>نظام إرشادي صوتي متطور بلغات متعددة، مع خيارات مخصصة تناسب كل زائر</p>
+            </div>
+
+            <div class="interactive-element">
+                <h3>💫 أنظمة الإضاءة المتطورة</h3>
+                <p>أنظمة إضاءة ذكية تحاكي الظروف الطبيعية وتبرز جمال القطع الأثرية</p>
+            </div>
+
+            <div class="interactive-element">
+                <h3>🌡️ التحكم المناخي الذكي</h3>
+                <p>أنظمة متطورة للتحكم في درجة الحرارة والرطوبة لحماية الآثار</p>
+            </div>
+        </div>
+
+        <!-- معارض خاصة -->
+        <div class="wonders-grid">
+            <div class="wonder-card">
+                <h3>⚔️ معرض الأسلحة والحروب</h3>
+                <ul class="artifact-list">
+                    <li>🛡️ الدروع الذهبية للملوك</li>
+                    <li>⚔️ السيوف والخناجر البرونزية</li>
+                    <li>🏹 الأقواس والسهام</li>
+                    <li>🎯 عربات الحرب الخشبية</li>
+                    <li>🔱 أسلحة الصيد الملكية</li>
+                </ul>
+            </div>
+
+            <div class="wonder-card">
+                <h3>🎨 معرض الفنون والزخارف</h3>
+                <ul class="artifact-list">
+                    <li>🖼️ اللوحات الجدارية الملونة</li>
+                    <li>🏺 الأواني الفخارية المزخرفة</li>
+                    <li>🔲 النقوش والرسوم الجدارية</li>
+                    <li>🎭 الأقنعة والتماثيل الصغيرة</li>
+                    <li>💠 الفسيفساء والأحجار الكريمة</li>
+                </ul>
+            </div>
+
+            <div class="wonder-card">
+                <h3>🌌 معرض الفلك والديانة</h3>
+                <ul class="artifact-list">
+                    <li>⭐ تماثيل الآلهة والإلهات</li>
+                    <li>🌙 أدوات الرصد الفلكي</li>
+                    <li>☀️ تمائم وشعارات دينية</li>
+                    <li>🕯️ أدوات الطقوس والشعائر</li>
+                    <li>📿 التمائم والتعاويذ السحرية</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; padding: 30px; background: rgba(0,0,0,0.5); border-radius: 15px;">
+            <h2 class="gold-text">المتحف المصري الكبير ليس مجرد متحف، بل هو رحلة عبر الزمن 🕰️</h2>
+            <p style="margin-top: 15px; font-size: 1.2em;">حيث تلتقي عظمة الماضي بتقنيات المستقبل</p>
+        </div>
+    </div>
+
+    <script>
+        // دالة لإخفاء تحميل وإظهار الصورة
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('placeholder').style.display = 'none';
+            document.getElementById('museumPhoto').style.display = 'block';
+        }
+
+        // دالة لإظهار placeholder إذا فشل تحميل الصورة
+        function showPlaceholder() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('museumPhoto').style.display = 'none';
+            document.getElementById('placeholder').style.display = 'block';
+        }
+
+        // تحميل الصورة تلقائياً
+        document.addEventListener('DOMContentLoaded', function() {
+            const img = document.getElementById('museumPhoto');
+            const loading = document.getElementById('loading');
+            const placeholder = document.getElementById('placeholder');
+            
+            // إظهار التحميل
+            loading.style.display = 'block';
+            img.style.display = 'none';
+            placeholder.style.display = 'none';
+            
+            // محاولة تحميل الصورة
+            img.onload = hideLoading;
+            img.onerror = showPlaceholder;
+            
+            // تأثيرات تفاعلية للبطاقات
+            const cards = document.querySelectorAll('.wonder-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+                card.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                card.style.opacity = '0';
+            });
+
+            // تأثير التكبير للصورة
+            img.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            
+            img.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // إضافة أنيميشن fadeInUp
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+<foote>Yousef El-Mekawy......تم بواسطة  </footer>
+</body>
+</html>
